@@ -172,6 +172,13 @@ pytest -q
 streamlit run app/streamlit_app.py
 ```
 
+### Deploy on Streamlit Community Cloud
+
+When deploying from a GitHub monorepo to Streamlit Community Cloud:
+- **Main file path:** `pavement-distress-detection/app/streamlit_app.py`
+- **Python version (Advanced settings):** `3.12`
+- `app/requirements.txt` installs CPU-only PyTorch (`2.6.0+cpu`) + Ultralytics, `app/packages.txt` installs `libgl1` and `libglib2.0-0` for OpenCV on Linux, and `assets/samples/` provides preloaded test frames when `data/processed/yolo_dataset/` is not committed.
+
 ---
 
 ## Scope & Limitations

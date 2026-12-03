@@ -216,3 +216,23 @@ def test_streamlit_app_renders_and_scores_sample_if_model_present() -> None:
     # Switch to held-out test sample mode and confirm inference + severity triage render cleanly.
     app.radio[0].set_value("Held-out test sample").run()
     assert not app.exception
+
+
+def test_cloud_sample_assets_exist_and_match_manifest(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    root = Path(__file__).resolve().parents[1]
+    manifest = pd.read_csv(root / "assets" / "samples_manifest.csv")
+    assert len(manifest) >= 5
+    for stem in manifest["image_stem"]:
+        assert (root / "assets" / "samples" / f"{stem}.jpg").exists()
+
+    model_path = root / "models" / "best.pt"
+    if model_path.exists():
+        from streamlit.testing.v1 import AppTest
+
+        import src.config
+
+        monkeypatch.setattr(src.config, "YOLO_DATASET_DIR", tmp_path / "missing_yolo_dataset")
+        app = AppTest.from_file(str(root / "app" / "streamlit_app.py"), default_timeout=30)
+        app.run()
+        app.radio[0].set_value("Held-out test sample").run()
+        assert not app.exception

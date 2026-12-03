@@ -6,9 +6,13 @@ Run from ``pavement-distress-detection/`` via ``streamlit run app/streamlit_app.
 from __future__ import annotations
 
 import json
+import os
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
+
+os.environ.setdefault("YOLO_CONFIG_DIR", str(Path(tempfile.gettempdir()) / "ultralytics"))
 
 import numpy as np
 import pandas as pd
@@ -201,25 +205,33 @@ def main() -> None:
             selected_image = Image.open(uploaded)
             image_label = uploaded.name
     else:
-        triage_df = load_csv_if_exists(str(REPORTS_DIR / "severity_triage_eval.csv"))
-        test_img_dir = YOLO_DATASET_DIR / "images" / "test"
-        if triage_df is not None and test_img_dir.exists() and not triage_df.empty:
+        local_test_dir = YOLO_DATASET_DIR / "images" / "test"
+        cloud_sample_dir = ROOT / "assets" / "samples"
+        using_local_test = local_test_dir.exists() and any(local_test_dir.iterdir())
+        sample_img_dir = local_test_dir if using_local_test else cloud_sample_dir
+        triage_csv = (
+            REPORTS_DIR / "severity_triage_eval.csv"
+            if using_local_test
+            else ROOT / "assets" / "samples_manifest.csv"
+        )
+        triage_df = load_csv_if_exists(str(triage_csv))
+        if triage_df is not None and sample_img_dir.exists() and not triage_df.empty:
             tiers = ["All", "Critical", "High", "Moderate", "Low", "None"]
-            tier_filter = st.selectbox("Filter held-out test frames by predicted tier", tiers, index=1)
+            tier_filter = st.selectbox("Filter held-out test frames by predicted tier", tiers, index=0)
             filtered = triage_df if tier_filter == "All" else triage_df[triage_df["pred_tier"] == tier_filter]
             if filtered.empty:
                 filtered = triage_df
             sample_options = filtered.sort_values("pred_severity_index", ascending=False)["image_stem"].head(50).tolist()
             chosen_stem = st.selectbox("Held-out test image", sample_options)
-            candidate_paths = list(test_img_dir.glob(f"{chosen_stem}.*"))
+            candidate_paths = list(sample_img_dir.glob(f"{chosen_stem}.*"))
             if candidate_paths:
                 selected_image = Image.open(candidate_paths[0])
                 image_label = candidate_paths[0].name
-        elif test_img_dir.exists():
-            sample_files = sorted(test_img_dir.iterdir())[:30]
+        elif sample_img_dir.exists():
+            sample_files = sorted(p for p in sample_img_dir.iterdir() if p.is_file())[:30]
             if sample_files:
                 chosen_file = st.selectbox("Held-out test image", [p.name for p in sample_files])
-                selected_image = Image.open(test_img_dir / chosen_file)
+                selected_image = Image.open(sample_img_dir / chosen_file)
                 image_label = chosen_file
 
     inspect_tab, benchmark_tab = st.tabs(["Road Frame Inspection", "Model & Dataset Benchmarks"])
@@ -251,13 +263,13 @@ def main() -> None:
             col1, col2 = st.columns(2)
             with col1:
                 st.subheader("Original Input")
-                st.image(ImageOps.exif_transpose(selected_image), caption=image_label, use_container_width=True)
+                st.image(ImageOps.exif_transpose(selected_image), caption=image_label, width="stretch")
             with col2:
                 st.subheader("Detected Distress Overlay")
                 st.image(
                     annotated,
                     caption=f"{assessment.total_detections} detection(s) at conf ≥ {conf_threshold:.2f}",
-                    use_container_width=True,
+                    width="stretch",
                 )
 
             m1, m2, m3, m4 = st.columns(4)
@@ -277,7 +289,7 @@ def main() -> None:
                     }
                     for d in sorted(detections, key=lambda item: item.confidence, reverse=True)
                 ]
-                st.dataframe(pd.DataFrame(det_rows), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(det_rows), width="stretch", hide_index=True)
 
     with benchmark_tab:
         test_metrics = load_json_if_exists(str(REPORTS_DIR / "test_metrics.json"))
@@ -294,15 +306,15 @@ def main() -> None:
 
         if comp_df is not None:
             st.subheader("Validation Model Comparison")
-            st.dataframe(comp_df.drop(columns=["checkpoint"], errors="ignore"), use_container_width=True, hide_index=True)
+            st.dataframe(comp_df.drop(columns=["checkpoint"], errors="ignore"), width="stretch", hide_index=True)
 
         if per_cls_df is not None:
             st.subheader("Held-Out Test Per-Class Metrics")
-            st.dataframe(per_cls_df, use_container_width=True, hide_index=True)
+            st.dataframe(per_cls_df, width="stretch", hide_index=True)
 
         if country_df is not None:
             st.subheader("Held-Out Test Generalization by Country Subset")
-            st.dataframe(country_df, use_container_width=True, hide_index=True)
+            st.dataframe(country_df, width="stretch", hide_index=True)
 
         audit_json = load_json_if_exists(str(REPORTS_DIR / "data_audit.json"))
         if audit_json is not None:

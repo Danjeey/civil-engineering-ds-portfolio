@@ -1,0 +1,9 @@
+image_stem,country,gt_tier,pred_tier,gt_severity_index,pred_severity_index,gt_boxes,pred_boxes
+China_Drone_000057,China_Drone,,,0.0,0.0,0,0
+China_Drone_000585,China_Drone,Low,Low,12.2,10.9,1,1
+China_MotorBike_001769,China_MotorBike,Moderate,Moderate,32.4,27.3,3,3
+Czech_001167,Czech,High,High,57.5,50.2,1,1
+India_004009,India,Critical,Critical,55.4,44.3,1,1
+Japan_000435,Japan,High,High,45.3,37.1,1,1
+Japan_010408,Japan,Moderate,Moderate,23.6,19.4,2,2
+United_States_001131,United_States,Critical,Critical,85.3,86.3,2,2
