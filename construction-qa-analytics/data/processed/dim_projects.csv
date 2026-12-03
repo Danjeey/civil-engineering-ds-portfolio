@@ -1,0 +1,9 @@
+project_id,project_name,is_cloned_forms_project,has_cross_project_shared_refs
+1328,1328 - Townsend St,False,False
+1329,1329 - 19-22 Kildare Street,False,True
+1330,1330 - Regeneron Building 19,False,True
+1335,1335 - Adare Manor GAB,False,False
+1338,1338 - Kildare Village,False,False
+1340,1340 - Project 1340,False,False
+1343,1343 - Project ABC,True,True
+1345,1345 - DUB062 Data Centre,False,True

@@ -1,0 +1,4 @@
+name,label,base_weights,epochs,batch,freeze_layers,val_precision,val_recall,val_map50,val_map50_95,val_inference_ms,checkpoint,selected
+yolov8n_baseline_frozen,YOLOv8n (Frozen Backbone Baseline),yolov8n.pt,10,8,10,0.3064,0.3106,0.259,0.114,5.23,C:\Users\medwi\Documents\ChatGPT\Civil & DS\pavement-distress-detection\runs\yolov8n_baseline_frozen\weights\best.pt,False
+yolov8n_finetuned,YOLOv8n (Full Fine-Tune),yolov8n.pt,30,8,0,0.4972,0.4653,0.4471,0.2283,5.04,C:\Users\medwi\Documents\ChatGPT\Civil & DS\pavement-distress-detection\runs\yolov8n_finetuned\weights\best.pt,True
+yolov8s_finetuned,YOLOv8s (Full Fine-Tune),yolov8s.pt,30,4,0,0.4384,0.4705,0.4164,0.2085,11.07,C:\Users\medwi\Documents\ChatGPT\Civil & DS\pavement-distress-detection\runs\yolov8s_finetuned\weights\best.pt,False

@@ -1,0 +1,40 @@
+{
+  "random_state": 42,
+  "group_definition": "Exact seven ingredient quantities; curing age excluded",
+  "holdout_group_fraction_requested": 0.2,
+  "rows": {
+    "all": 1030,
+    "train": 815,
+    "holdout": 215
+  },
+  "groups": {
+    "train": 341,
+    "holdout": 86,
+    "overlap": 0
+  },
+  "validation": {
+    "method": "5-fold GroupKFold on the training partition",
+    "selection_metric": "mean validation-fold RMSE (MPa)",
+    "note": "CV scores are used for selection and tuning, so are not independent final estimates.",
+    "tuned_models": [
+      "LightGBM",
+      "XGBoost"
+    ],
+    "selected_cv_rmse_mpa": 5.433599908463728
+  },
+  "selected_model": "XGBoost",
+  "best_params": {
+    "model__colsample_bytree": 0.8,
+    "model__learning_rate": 0.1,
+    "model__max_depth": 4,
+    "model__n_estimators": 250,
+    "model__subsample": 1.0
+  },
+  "holdout": {
+    "mae_mpa": 3.6268433450210935,
+    "rmse_mpa": 5.37677681894422,
+    "r2": 0.9110350473708811
+  },
+  "error_definition": "prediction minus actual strength; positive means overprediction",
+  "worst_case_count": 10
+}

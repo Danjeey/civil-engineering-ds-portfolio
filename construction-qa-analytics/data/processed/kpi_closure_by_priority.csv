@@ -1,0 +1,6 @@
+priority_level,total_issues,closed_issues,open_backlog,overdue_open_backlog,overdue_backlog_pct,mean_closure_days,median_closure_days,p90_closure_days
+High,215,130.0,85.0,71.0,83.53,52.38,32.5,144.1
+Medium,204,148.0,56.0,55.0,98.21,44.28,16.0,130.0
+Low,31,29.0,2.0,2.0,100.0,42.48,44.0,71.2
+Lookahead Scheduled,16,15.0,1.0,1.0,100.0,64.4,70.0,70.0
+Unspecified,7708,6483.0,1225.0,551.0,44.98,17.0,7.0,41.0

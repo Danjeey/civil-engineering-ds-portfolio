@@ -1,0 +1,47 @@
+{
+  "random_state": 42,
+  "snapshot_date": "2020-09-16",
+  "raw_rows": {
+    "forms": 10254,
+    "tasks": 12424
+  },
+  "cleaned_rows": {
+    "forms": 10254,
+    "tasks": 12424
+  },
+  "unique_composite_keys": {
+    "forms_project_ref": 10254,
+    "tasks_project_ref": 12424
+  },
+  "shared_ref_rows": {
+    "forms": 792,
+    "tasks": 612
+  },
+  "non_production_area_rows": {
+    "forms": 43,
+    "tasks": 35
+  },
+  "forms_summary": {
+    "closed": 7537,
+    "open": 2717,
+    "completion_rate_pct": 73.5,
+    "evidence_compliance_pct": 74.2,
+    "total_actions_sum": 8865,
+    "open_actions_sum": 545
+  },
+  "tasks_summary": {
+    "all_closed": 10937,
+    "all_open": 1487,
+    "actionable_issues": 8174,
+    "non_actionable_records": 4250,
+    "actionable_closed": 6805,
+    "actionable_open_backlog": 1369,
+    "actionable_overdue_open_backlog": 680,
+    "actionable_overdue_backlog_pct": 49.67,
+    "actionable_median_closure_days": 7.0,
+    "actionable_mean_closure_days": 18.48,
+    "actionable_median_open_age_days": 27.0,
+    "target_populated_rows": 2568,
+    "target_before_created_rows": 29
+  }
+}

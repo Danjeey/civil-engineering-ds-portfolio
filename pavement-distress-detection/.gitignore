@@ -1,0 +1,13 @@
+.venv/
+runs/
+work/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+data/raw/
+data/processed/yolo_dataset/
+models/*.onnx
+yolov8*.pt
+yolo11*.pt
+yolo26*.pt

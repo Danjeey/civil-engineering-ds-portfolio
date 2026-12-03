@@ -1,0 +1,26 @@
+{
+  "rows": 1030,
+  "missing_by_column": {
+    "cement": 0,
+    "slag": 0,
+    "fly_ash": 0,
+    "water": 0,
+    "superplasticizer": 0,
+    "coarse_aggregate": 0,
+    "fine_aggregate": 0,
+    "age": 0,
+    "strength": 0
+  },
+  "exact_duplicate_rows": 25,
+  "repeated_input_groups_different_strength": 9,
+  "rows_in_repeated_input_groups_different_strength": 24,
+  "near_duplicate_definition": "same age; each ingredient within 1 kg/m3; at least one ingredient differs",
+  "near_duplicate_pairs": 132,
+  "near_duplicate_pairs_different_strength": 65,
+  "near_duplicate_rows": 248,
+  "unique_exact_mixes": 427,
+  "water_cement_extreme_definition": "screening flag: below 0.2 or above 1.0; not proof of invalidity",
+  "water_cement_extreme_rows": 198,
+  "water_cement_ratio_min": 0.26689252776209305,
+  "water_cement_ratio_max": 1.8823529411764706
+}

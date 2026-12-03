@@ -1,0 +1,116 @@
+{
+  "raw_dir": "C:\\Users\\medwi\\Documents\\ChatGPT\\Civil & DS\\pavement-distress-detection\\data\\raw",
+  "layout": {
+    "discovered_images": 4500,
+    "discovered_label_files": 4500,
+    "missing_label_files": 0,
+    "orphan_label_files": 0
+  },
+  "valid_images": 4500,
+  "corrupt_images_count": 0,
+  "corrupt_images": [],
+  "label_validation_errors_count": 0,
+  "label_validation_errors": [],
+  "corner_out_of_bounds_boxes": 0,
+  "empty_background_images": 668,
+  "empty_background_fraction": 0.1484,
+  "total_bounding_boxes": 7633,
+  "class_box_counts": {
+    "D00": 3247,
+    "D10": 1837,
+    "D20": 1590,
+    "D40": 959
+  },
+  "class_box_shares": {
+    "D00": 0.4254,
+    "D10": 0.2407,
+    "D20": 0.2083,
+    "D40": 0.1256
+  },
+  "class_imbalance_max_to_min_ratio": 3.386,
+  "country_image_counts": {
+    "Japan": 1200,
+    "India": 1000,
+    "United_States": 800,
+    "China_Drone": 500,
+    "China_MotorBike": 500,
+    "Czech": 500
+  },
+  "resolution_counts": {
+    "600x600": 1651,
+    "512x512": 1000,
+    "720x720": 1000,
+    "640x640": 800,
+    "1024x1024": 28,
+    "540x540": 15,
+    "1080x1080": 6
+  },
+  "deduplication": {
+    "exact_duplicate_links": 0,
+    "near_duplicate_links": 189,
+    "sequential_frame_links": 46,
+    "unique_frame_groups": 4342,
+    "max_frame_group_size": 22
+  },
+  "norway_exclusion_note": "Norway (~3650x2044 stitched survey imagery, 0 D40 potholes) is excluded from this 640px dashcam/drone subset to avoid sub-pixel crack loss during downscaling.",
+  "splits": {
+    "train": {
+      "images": 3149,
+      "empty_images": 463,
+      "total_boxes": 5330,
+      "D00": 2244,
+      "D10": 1288,
+      "D20": 1119,
+      "D40": 679,
+      "countries": {
+        "Japan": 840,
+        "India": 701,
+        "United_States": 561,
+        "China_MotorBike": 352,
+        "Czech": 352,
+        "China_Drone": 343
+      }
+    },
+    "val": {
+      "images": 675,
+      "empty_images": 99,
+      "total_boxes": 1153,
+      "D00": 492,
+      "D10": 270,
+      "D20": 245,
+      "D40": 146,
+      "countries": {
+        "Japan": 180,
+        "India": 151,
+        "United_States": 120,
+        "China_Drone": 76,
+        "China_MotorBike": 74,
+        "Czech": 74
+      }
+    },
+    "test": {
+      "images": 676,
+      "empty_images": 106,
+      "total_boxes": 1150,
+      "D00": 511,
+      "D10": 279,
+      "D20": 226,
+      "D40": 134,
+      "countries": {
+        "Japan": 180,
+        "India": 148,
+        "United_States": 119,
+        "China_Drone": 81,
+        "China_MotorBike": 74,
+        "Czech": 74
+      }
+    }
+  },
+  "dataset_yaml": "C:\\Users\\medwi\\Documents\\ChatGPT\\Civil & DS\\pavement-distress-detection\\data\\processed\\yolo_dataset\\dataset.yaml",
+  "class_display_names": {
+    "D00": "D00 - Longitudinal Crack",
+    "D10": "D10 - Transverse Crack",
+    "D20": "D20 - Alligator Crack",
+    "D40": "D40 - Pothole"
+  }
+}

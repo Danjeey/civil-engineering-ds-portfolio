@@ -1,0 +1,5 @@
+issue_category,total_issues,closed_issues,open_backlog,overdue_open_backlog,overdue_backlog_pct,mean_closure_days,median_closure_days,p90_closure_days,mean_open_age_days,median_open_age_days
+EHS Safety Notice,5541,4954.0,587.0,0.0,0.0,9.95,6.0,22.0,19.31,13.0
+Design Team & BC(A)R,1090,879.0,211.0,170.0,80.57,50.0,20.0,152.0,85.93,48.0
+Quality Snag & Defect,796,462.0,334.0,304.0,91.02,37.15,26.0,104.0,72.16,55.0
+Site Works & Constraints,747,510.0,237.0,206.0,86.92,30.06,20.0,73.2,71.82,70.0

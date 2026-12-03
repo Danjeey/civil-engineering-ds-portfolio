@@ -1,0 +1,8 @@
+model,stage,cv_rmse_mean_mpa,cv_rmse_std_mpa,cv_mae_mean_mpa,cv_r2_mean,selected,best_params
+Mean baseline,baseline,16.373000801624592,0.884262848601932,13.165179156159436,-0.025018968874413173,False,{}
+Ridge,initial,7.042279461831052,0.4925568814170787,5.568149382252736,0.8101883279181081,False,{}
+Random Forest,initial,5.783192760366473,0.8579107323955738,4.0876146449973,0.8717687178411483,False,{}
+XGBoost,initial,5.653088212479614,0.9833707856882764,4.108747423487938,0.8766271239853942,False,{}
+LightGBM,initial,5.599840769004763,0.9352128232603812,3.9178670642333437,0.8795390038745353,False,{}
+LightGBM,tuned,5.568488103626533,1.0475443803512487,3.900298489499465,0.8802210711791789,False,"{""model__learning_rate"": 0.1, ""model__min_child_samples"": 20, ""model__n_estimators"": 350, ""model__num_leaves"": 15}"
+XGBoost,tuned,5.433599908463728,0.8271047234851848,3.8506985953746393,0.8863554018816787,True,"{""model__colsample_bytree"": 0.8, ""model__learning_rate"": 0.1, ""model__max_depth"": 4, ""model__n_estimators"": 250, ""model__subsample"": 1.0}"
